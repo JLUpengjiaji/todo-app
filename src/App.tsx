@@ -150,12 +150,20 @@ function App() {
                     <span className="todo-time">{formatTime(todo.createdAt)}</span>
                   </div>
                 </div>
-                <button
-                  className="delete-btn"
-                  onClick={() => deleteTodo(todo.id)}
-                >
-                  删除
-                </button>
+                <div className="todo-actions">
+                  <button
+                    className={`toggle-btn ${todo.completed ? 'undo' : ''}`}
+                    onClick={() => toggleTodo(todo.id)}
+                  >
+                    {todo.completed ? '取消完成' : '完成'}
+                  </button>
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteTodo(todo.id)}
+                  >
+                    删除
+                  </button>
+                </div>
               </div>
             ))
           )}
